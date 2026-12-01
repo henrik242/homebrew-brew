@@ -1,6 +1,6 @@
 cask "onair" do
-  version "3.0.4"
-  sha256 "f4a7a1bb4c92421ee4d8d6da91f10ae9d0446f44e92e2bcd9faa696495d49e27"
+  version "3.1.0"
+  sha256 "65806a162ccd4d3baad17376f8a1637b2da244deb32569df6796d6ecef1853f3"
 
   url "https://github.com/henrik242/OnAir/releases/download/v#{version}/OnAir.app.tgz"
   name "OnAir"
@@ -12,6 +12,7 @@ cask "onair" do
     strategy :github_latest
   end
 
+  depends_on arch: :arm64
   depends_on macos: :sequoia
 
   app "OnAir.app"
