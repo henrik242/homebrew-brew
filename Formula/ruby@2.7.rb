@@ -56,10 +56,6 @@ class RubyAT27 < Formula
     "2.7.0"
   end
 
-  def rubygems_bindir
-    HOMEBREW_PREFIX/"lib/ruby/gems/#{api_version}/bin"
-  end
-
   def install
     # otherwise `gem` command breaks
     ENV.delete("SDKROOT")
@@ -240,7 +236,7 @@ class RubyAT27 < Formula
   def caveats
     <<~EOS
       By default, binaries installed by gem will be placed into:
-        #{rubygems_bindir}
+        #{HOMEBREW_PREFIX}/lib/ruby/gems/#{api_version}/bin
 
       You may want to add this to your PATH.
     EOS

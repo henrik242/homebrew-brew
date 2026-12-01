@@ -24,14 +24,6 @@ class RubyAT25 < Formula
 
   uses_from_macos "zlib"
 
-  def api_version
-    "2.5.0"
-  end
-
-  def rubygems_bindir
-    HOMEBREW_PREFIX/"lib/ruby/gems/#{api_version}/bin"
-  end
-
   def install
     # otherwise `gem` command breaks
     ENV.delete("SDKROOT")
@@ -147,7 +139,7 @@ class RubyAT25 < Formula
   def caveats
     <<~EOS
       By default, binaries installed by gem will be placed into:
-        #{rubygems_bindir}
+        #{HOMEBREW_PREFIX}/lib/ruby/gems/2.5.0/bin
 
       You may want to add this to your PATH.
     EOS

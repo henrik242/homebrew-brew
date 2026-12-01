@@ -133,22 +133,7 @@ class RubyAT30 < Formula
     # Customize rubygems to look/install in the global gem directory
     # instead of in the Cellar, making gems last across reinstalls
     config_file = lib/"ruby/#{api_version}/rubygems/defaults/operating_system.rb"
-    config_file.write rubygems_config
-  end
-
-  post_install_steps do
-    # Since Gem ships Bundle we want to provide that full/expected installation
-    # but to do so we need to handle the case where someone has previously
-    # installed bundle manually via `gem install`.
-    remove [
-      "lib/ruby/gems/{{version.major_minor}}.0/bin/bundle",
-      "lib/ruby/gems/{{version.major_minor}}.0/bin/bundler",
-    ], base: :homebrew_prefix
-    remove "lib/ruby/gems/{{version.major_minor}}.0/gems/bundler-*", base: :homebrew_prefix, recursive: true
-  end
-
-  def rubygems_config
-    <<~EOS
+    config_file.write <<~EOS
       module Gem
         class << self
           alias :old_default_dir :default_dir
@@ -218,6 +203,17 @@ class RubyAT30 < Formula
         end
       end
     EOS
+  end
+
+  post_install_steps do
+    # Since Gem ships Bundle we want to provide that full/expected installation
+    # but to do so we need to handle the case where someone has previously
+    # installed bundle manually via `gem install`.
+    remove [
+      "lib/ruby/gems/{{version.major_minor}}.0/bin/bundle",
+      "lib/ruby/gems/{{version.major_minor}}.0/bin/bundler",
+    ], base: :homebrew_prefix
+    remove "lib/ruby/gems/{{version.major_minor}}.0/gems/bundler-*", base: :homebrew_prefix, recursive: true
   end
 
   def caveats
