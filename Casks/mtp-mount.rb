@@ -1,6 +1,6 @@
 cask "mtp-mount" do
-  version "0.3.2"
-  sha256 "389ebe171600d9340b9ce7f8eb76e23fa5e7483eec74160cdf212db2f28dfe5f"
+  version "0.3.3"
+  sha256 "a4c68c945e44860f60123d4338d0a71f683e1ce97a4150bac6165493316f3ea6"
 
   url "https://github.com/henrik242/mtp-mount/releases/download/v#{version}/MtpMount-#{version}.dmg"
   name "MtpMount"
