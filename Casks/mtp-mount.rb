@@ -1,6 +1,6 @@
 cask "mtp-mount" do
-  version "0.3.4"
-  sha256 "9b0473152aeead785566a318302199689d2dc34fbe262b86045be15903df8eab"
+  version "0.3.5"
+  sha256 "905c8fb5a0ef45ff08e9ceffa7c7c9c13c6a484c02b8a89370d4225b0c8688b7"
 
   url "https://github.com/henrik242/mtp-mount/releases/download/v#{version}/MtpMount-#{version}.dmg"
   name "MtpMount"
@@ -41,6 +41,7 @@ cask "mtp-mount" do
         "~/Library/Containers/no.synth.mtpmount.fileprovider",
         "~/Library/Group Containers/358L7UXVJ4.no.synth.mtpmount",
         "~/Library/LaunchAgents/no.synth.mtpmount.helper.plist",
+        "~/Library/Preferences/no.synth.mtpmount.helper.plist",
         "~/Library/Preferences/no.synth.mtpmount.plist",
       ]
 
